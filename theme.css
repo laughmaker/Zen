@@ -880,6 +880,35 @@ body:not(.is-mobile)
 	-webkit-backdrop-filter: none;
 }
 
+/* 保持折叠时的高度，展开按钮不再推移文件列表。 */
+body:not(.is-mobile):not(.composer--DisableNavHeaderAutoHide)
+	.mod-left-split [data-type="file-explorer"]
+	.nav-header:has(.nav-action-button):not(:has(.nav-buttons-container > :nth-child(6))) {
+	min-height: 39px;
+	padding: 0 0 1px;
+
+	& .nav-buttons-container {
+		min-width: 0;
+		flex-wrap: nowrap;
+		padding-inline: clamp(2px, 50% - 75px, 10px);
+	}
+
+	&:hover .nav-action-button svg {
+		flex-shrink: 0;
+	}
+}
+
+/* 悬停保留渐变，当前文件的圆点与文件名同色。 */
+body:not(.is-mobile) .mod-left-split .nav-files-container
+	:is(.nav-file-title, .nav-folder-title):hover:not(.is-active, .is-selected, .has-focus) {
+	box-shadow: none;
+}
+
+body:not(.is-mobile) .mod-left-split .nav-file-title.is-active
+	.tree-item-inner.nav-file-title-content::before {
+	color: currentColor;
+}
+
 /* 设置大纳样式 */
 .nav-file {
 	margin-left: -14px;
@@ -957,6 +986,12 @@ body.is-tablet .nav-file-title {
 	font-size: 10px;
 }
 
+/* 圆点中心对齐同级文件夹的缩进线，文件名保持原位。 */
+body:not(.is-mobile) .nav-files-container .tree-item-inner.nav-file-title-content::before {
+	position: relative;
+	inset-inline-start: 0.8px;
+}
+
 .is-mobile .tree-item-inner.nav-file-title-content::before {
 	font-size: 10px;
 	margin-left: -1px;
@@ -1031,6 +1066,15 @@ body.is-tablet .nav-file-title {
 	fill: var(--nav-collapse-icon-color);
 	stroke-width: 1px;
 	margin-top: -1px;
+}
+
+/* 文件夹三角只放大图形，保留原有缩进和折叠旋转。 */
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon svg.svg-icon {
+	scale: 1.2;
+	transform-origin: center;
+	color: color-mix(in srgb, var(--nav-collapse-icon-color) 92%, var(--mono-100));
+	fill: currentColor;
+	stroke: currentColor;
 }
 
 /* 底部状态栏样式 */
@@ -2820,6 +2864,83 @@ body:not(.is-mobile):not(.close-left-vault-profile)
 	/* border-radius: var(--radius-xl); */
 }
 
+/* 桌面图标悬停时沿用左侧日历按钮的底色、尺寸和圆角。 */
+@media (hover: hover) and (pointer: fine) {
+	body:not(.is-mobile) {
+		--zen-icon-hover-size: 30px;
+		--zen-icon-hover-radius: 12px;
+
+		/* 从上边距借出 3px，避免侧栏标签的滚动容器裁掉圆角。 */
+		& :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container-inner {
+			margin-block-start: 3px;
+			padding-block-start: 4px;
+		}
+
+		/* 悬停图标时只画一层背景，保留当前标签的下划线。 */
+		& :is(.mod-left-split, .mod-right-split) .workspace-tab-header:hover,
+		& .workspace-tab-header:has(.workspace-tab-header-inner-close-button:hover, .workspace-tab-header-status-icon:hover) {
+			background-color: transparent !important;
+			box-shadow: none;
+
+			& .workspace-tab-header-inner {
+				background-color: transparent !important;
+				overflow: visible;
+			}
+		}
+
+		& :is(
+			.clickable-icon, .search-input-clear-button, button:has(> svg:only-child),
+			.workspace-tab-header-inner-close-button, .workspace-tab-header-status-icon
+		):not(.side-dock-ribbon-action, .mod-cta, .mod-warning, .editingToolbarCommandsubItem-ai,
+			.is-disabled, :disabled, [aria-disabled="true"]):hover,
+		& :is(.mod-left-split, .mod-right-split) .workspace-tab-header:hover .workspace-tab-header-inner,
+		&:not(.close-left-vault-profile) .workspace-drawer-vault-switcher:hover,
+		& :is(#editingToolbarModalBar, #editingToolbarPopoverBar)
+			button:is(.editingToolbarCommandItem, [class^="editingToolbarCommandsubItem"]):not(
+				.editingToolbar-Divider-Line, .editingToolbarCommandsubItem-ai, .is-disabled, :disabled, [aria-disabled="true"]
+			):hover {
+			background-color: transparent !important;
+			isolation: isolate;
+
+			/* 由按钮的 Flex 布局居中，背景不占空间，也不拦截鼠标。 */
+			&::before {
+				content: "";
+				position: absolute;
+				pointer-events: none;
+				z-index: -1;
+				width: var(--zen-icon-hover-size);
+				height: var(--zen-icon-hover-size);
+				border-radius: var(--zen-icon-hover-radius);
+				background-color: var(--background-modifier-hover);
+			}
+		}
+
+		&:not(.close-left-vault-profile) .workspace-drawer-vault-switcher,
+		& :is(.workspace-tab-header-inner-close-button, .workspace-tab-header-status-icon) {
+			justify-content: center;
+		}
+
+		& .nav-header .nav-action-button:not(.is-disabled, :disabled, [aria-disabled="true"]):hover {
+			opacity: 1 !important;
+		}
+
+		& .clickable-icon:is(:disabled, .is-disabled, [aria-disabled="true"]):hover {
+			background-color: transparent !important;
+		}
+
+		/* 文字按钮按内容留宽，主操作和警告按钮保留语义色。 */
+		& button:not(.clickable-icon, .mod-cta, .mod-warning, .menu-item, .is-active,
+			.is-disabled, :disabled, [aria-disabled="true"], .editingToolbar-Divider-Line):hover {
+			background-color: var(--background-modifier-hover);
+			border-radius: var(--zen-icon-hover-radius);
+			border-color: transparent;
+			&:not(:focus-visible) {
+				box-shadow: none;
+			}
+		}
+	}
+}
+
 /* comander 优化 */
 .cmdr-name-input-wrapper button {
 	margin-right: 60px;
@@ -3292,9 +3413,11 @@ body:not(.is-mobile)
 	padding: 8px 8px;
 }
 
-:not(.is-mobile)
-	.workspace-tab-header-container
-	.workspace-tab-header.is-active:hover {
+/* 只有悬停在文档标签本身时才显示整条背景。 */
+:not(.is-mobile) .mod-root .workspace-tab-header-container
+	.workspace-tab-header.is-active:hover:not(:has(
+		.workspace-tab-header-inner-close-button:hover, .workspace-tab-header-status-icon:hover
+	)) {
 	border-radius: var(--radius-xxl) !important;
 	background-color: var(--background-modifier-hover) !important;
 }
