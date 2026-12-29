@@ -665,7 +665,7 @@ body {
 	background-color: var(--background-primary) !important;
 }
 
-button:not(.clickable-icon) {
+button:not(.clickable-icon, .stepper-button) {
 	border: solid 0.1px var(--card-border-color);
 	box-shadow: 1px 1px 2px var(--background-secondary);
 }
@@ -2298,7 +2298,7 @@ body:not(.is-mobile).theme-dark .modal-container.mod-dim .prompt {
 body:not(.is-mobile) .setting-item-control select,
 body:not(.is-mobile) .global-search-input-container,
 body:not(.is-mobile) .search-input-container input,
-body:not(.is-mobile) button:not(.clickable-icon),
+body:not(.is-mobile) button:not(.clickable-icon, .stepper-button),
 body:not(.is-mobile) input.prompt-input,
 body:not(.is-mobile) .suggestion-item.is-selected {
 	border: 1px solid rgb(0 0 0 / 10%);
@@ -2309,7 +2309,7 @@ body:not(.is-mobile) .suggestion-item.is-selected {
 body.theme-dark .setting-item-control select,
 body:not(.is-mobile).theme-dark .global-search-input-container,
 body:not(.is-mobile).theme-dark .search-input-container input,
-body.theme-dark button:not(.clickable-icon),
+body.theme-dark button:not(.clickable-icon, .stepper-button),
 body:not(.is-mobile).theme-dark input.prompt-input,
 body:not(.is-mobile).theme-dark .suggestion-item.is-selected {
 	border: 1px solid rgba(255, 255, 255, 0.15);
@@ -2889,6 +2889,11 @@ body:not(.is-mobile):not(.close-left-vault-profile)
 		--zen-icon-hover-size: 30px;
 		--zen-icon-hover-radius: 12px;
 
+		/* macOS 的步进器常态与悬停同色，只加深当前半边的对比。 */
+		&.mod-macos .stepper {
+			--stepper-background-hover: color-mix(in srgb, var(--stepper-background) 94%, var(--mono-100));
+		}
+
 		/* 从上边距借出 3px，避免侧栏标签的滚动容器裁掉圆角。 */
 		& :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container-inner {
 			margin-block-start: 3px;
@@ -2907,10 +2912,12 @@ body:not(.is-mobile):not(.close-left-vault-profile)
 			}
 		}
 
+		/* 图文按钮按内容铺底，步进器的 ::before 留给原生分隔线。 */
 		& :is(
 			.clickable-icon, .search-input-clear-button, button:has(> svg:only-child),
 			.workspace-tab-header-inner-close-button, .workspace-tab-header-status-icon
-		):not(.side-dock-ribbon-action, .mod-cta, .mod-warning, .editingToolbarCommandsubItem-ai,
+		):not(.stepper-button, .text-icon-button, .community-modal-toolbar-button,
+			.side-dock-ribbon-action, .mod-cta, .mod-warning, .editingToolbarCommandsubItem-ai,
 			.is-disabled, :disabled, [aria-disabled="true"]):hover,
 		& :is(.mod-left-split, .mod-right-split) .workspace-tab-header:hover .workspace-tab-header-inner,
 		&:not(.close-left-vault-profile) .workspace-drawer-vault-switcher:hover,
@@ -2948,7 +2955,7 @@ body:not(.is-mobile):not(.close-left-vault-profile)
 		}
 
 		/* 文字按钮按内容留宽，主操作和警告按钮保留语义色。 */
-		& button:not(.clickable-icon, .mod-cta, .mod-warning, .menu-item, .is-active,
+		& button:not(.clickable-icon, .stepper-button, .mod-cta, .mod-warning, .menu-item, .is-active,
 			.is-disabled, :disabled, [aria-disabled="true"], .editingToolbar-Divider-Line):hover {
 			background-color: var(--background-modifier-hover);
 			border-radius: var(--zen-icon-hover-radius);
