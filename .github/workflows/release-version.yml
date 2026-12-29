@@ -3,7 +3,7 @@ name: Publish new theme version
 on:
   push:
     tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+'
+      # Obsidian matches the tag to manifest.json verbatim.
       - '[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
@@ -20,6 +20,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(jq -er '.version' manifest.json)
-          test "${GITHUB_REF_NAME#v}" = "$version"
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::Tag must match manifest.json exactly ($version, no v prefix)."
+            exit 1
+          fi
           gh release create "$GITHUB_REF_NAME" manifest.json theme.css \
             --verify-tag --title "$version" --notes-from-tag
