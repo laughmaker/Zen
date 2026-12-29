@@ -1,6 +1,6 @@
 {
 	"name": "Zen",
-	"version": "9.0.19",
+	"version": "9.0.20",
 	"scripts": {
 		"version": "node version-bump.mjs && git add manifest.json versions.json"
 	}
