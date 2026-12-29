@@ -236,6 +236,14 @@ settings:
 
 */
 
+/* 仅替换有序列表的数字，句点和空格沿用原字体的宽度。 */
+@font-face {
+	font-family: "zen-list-digits";
+	src: local("ArialHebrew-Light"), local("Arial Hebrew Light");
+	size-adjust: 94%;
+	unicode-range: U+0030-0039;
+}
+
 @font-face {
 	font-family: "number-font";
 	src: url("data:font/woff;charset=utf-8;base64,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")
@@ -354,7 +362,6 @@ body {
 	);
 	--mac-sidebar-inner-bg: rgba(255, 255, 255, 0.04);
 	--mac-sidebar-border: rgba(255, 255, 255, 0.08);
-	--mac-sidebar-divider: rgba(255, 255, 255, 0.06);
 	--mac-sidebar-active-bg: rgba(255, 255, 255, 0.08);
 	--mac-sidebar-tree-shadow:
 		0 14px 28px rgba(0, 0, 0, 0.22), 0 3px 10px rgba(0, 0, 0, 0.16);
@@ -409,7 +416,6 @@ body {
 	);
 	--mac-sidebar-inner-bg: rgba(255, 255, 255, 0.55);
 	--mac-sidebar-border: rgba(74, 52, 34, 0.08);
-	--mac-sidebar-divider: rgba(74, 52, 34, 0.08);
 	--mac-sidebar-active-bg: rgba(0, 0, 0, 0.06);
 	--mac-sidebar-tree-shadow:
 		0 14px 30px rgba(74, 52, 34, 0.14), 0 2px 8px rgba(74, 52, 34, 0.08);
@@ -423,6 +429,7 @@ body:not(.mod-macos).theme-dark {
 
 body:not(.is-mobile) {
 	--corner-shape: superellipse(1);
+	--mac-sidebar-divider: color-mix(in srgb, var(--mono-100) 5%, transparent);
 }
 
 .is-mobile {
@@ -722,9 +729,10 @@ button:not(.clickable-icon) {
 	border: none;
 }
 
-/* 移除左侧功能按钮区右分界线 */
-.workspace-ribbon {
-	/* border-right: 0.5px solid var(--background-modifier-border); */
+/* 工具栏和右侧拖动条紧贴面板，只让面板画分隔线。保留原生拖动高亮。 */
+body:not(.is-mobile) .workspace-ribbon.mod-primary:not(.is-collapsed),
+body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+	--divider-color: transparent;
 }
 
 /* 移除顶部的下分界线 */
@@ -833,7 +841,7 @@ body:not(.is-mobile)
 	.workspace-split.mod-left-split
 	.workspace-tabs
 	.workspace-tab-container {
-	border-left: 1px solid var(--nav-indentation-guide-color);
+	border-left: 1px solid var(--mac-sidebar-divider);
 }
 
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tabs,
@@ -1068,8 +1076,9 @@ body:not(.is-mobile) .nav-files-container .tree-item-inner.nav-file-title-conten
 	margin-top: -1px;
 }
 
-/* 文件夹三角只放大图形，保留原有缩进和折叠旋转。 */
+/* 文件夹三角与标题视觉居中，保留原有缩进和折叠旋转。 */
 body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon svg.svg-icon {
+	translate: 0 1.25px;
 	scale: 1.2;
 	transform-origin: center;
 	color: color-mix(in srgb, var(--nav-collapse-icon-color) 92%, var(--mono-100));
@@ -1454,6 +1463,11 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
 	margin-inline-start: var(--editor-list-guide-content-offset) !important;
 }
 
+span.cm-formatting.cm-formatting-list.cm-formatting-list-ol,
+.markdown-rendered ol > li::marker {
+	font-family: "zen-list-digits", "number-font";
+}
+
 /* 用统一的 marker 尺寸控制数字、缩进线和正文的相对位置。 */
 span.cm-formatting.cm-formatting-list.cm-formatting-list-ol {
 	padding: 0;
@@ -1461,8 +1475,13 @@ span.cm-formatting.cm-formatting-list.cm-formatting-list-ol {
 	width: var(--editor-list-ol-width);
 	text-align: right;
 	font-size: var(--editor-list-ol-font-size);
-	font-family: "number-font";
 	padding-right: var(--editor-list-ol-padding-right);
+}
+
+/* Mac 细体编号左移 0.75px。三位数向左延伸，末位和句点仍与短编号对齐。 */
+body.mod-macos:not(.is-mobile) .cm-line:not(.HyperMD-task-line) .cm-formatting-list-ol {
+	--editor-list-ol-padding-right: 9.15px;
+	text-indent: -0.5em;
 }
 
 .list-number {
@@ -3245,7 +3264,7 @@ main.git-view .tree-item-inner.nav-file-title-content {
 	.horizontal-main-container
 	.workspace
 	.workspace-split.mod-horizontal.mod-sidedock.mod-right-split {
-	border-left: solid 1px var(--indentation-guide-color);
+	border-left: solid 1px var(--mac-sidebar-divider, var(--indentation-guide-color));
 	background-color: rgb(from var(--glass-bg-color) r g b / 0.5) !important;
 }
 
